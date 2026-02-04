@@ -5,13 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MD Abdullah Fahim - Full-Stack Developer</title>
 
-  <meta name="google-adsense-account" content="ca-pub-9518048464888130">
-  <meta name="google-site-verification" content="RN_3217T5ui1RAybxvPz6YHe6-FCF4s5-Rv034jNQbE">
-  <meta name="google-site-verification" content="PnMqPZmfVoUCvIIA58YvBsniuTafKsOEEzuY-IpRl_E" />
-
-  <script src="https://cdn.tailwindcss.com" type="d74299250cd095a26f6d0f32-text/javascript"></script>
-
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" type="d74299250cd095a26f6d0f32-text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
 
   <style>
     :root {
@@ -36,60 +31,26 @@
     /* Starfield */
     #starfield { position:fixed; inset:0; z-index:-1; pointer-events:none; }
 
-    /* Loader */
+    /* v0 Loader */
     .loader-overlay {
       position: fixed; inset: 0; background: var(--bg);
       display: flex; align-items: center; justify-content: center;
       z-index: 9999; transition: opacity .6s ease, visibility .6s ease;
     }
     .loader-overlay.hidden { opacity:0; visibility:hidden; }
-    .container {
-      --uib-size: 60px; --uib-color: var(--primary); --uib-speed: 1.75s;
-      position: relative; height: var(--uib-size); width: var(--uib-size);
-      animation: rotate calc(var(--uib-speed)*4) linear infinite;
+    
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 4px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
     }
-    @keyframes rotate { to { transform: rotate(360deg); } }
-    .particle { position:absolute; top:0; left:0; display:flex; align-items:center; justify-content:center; height:100%; width:100%; }
-    .particle::before {
-      content:''; height:17.5%; width:17.5%; border-radius:50%;
-      background:var(--uib-color); animation: orbit var(--uib-speed) linear infinite;
-    }
-    .particle:nth-child(1)  { --uib-delay:0s;    transform:rotate(8deg); }
-    .particle:nth-child(2)  { --uib-delay:-0.4s; transform:rotate(36deg); }
-    .particle:nth-child(3)  { --uib-delay:-0.9s; transform:rotate(72deg); }
-    .particle:nth-child(4)  { --uib-delay:-0.5s; transform:rotate(90deg); }
-    .particle:nth-child(5)  { --uib-delay:-0.3s; transform:rotate(144deg); }
-    .particle:nth-child(6)  { --uib-delay:-0.2s; transform:rotate(180deg); }
-    .particle:nth-child(7)  { --uib-delay:-0.6s; transform:rotate(216deg); }
-    .particle:nth-child(8)  { --uib-delay:-0.7s; transform:rotate(252deg); }
-    .particle:nth-child(9)  { --uib-delay:-0.1s; transform:rotate(300deg); }
-    .particle:nth-child(10) { --uib-delay:-0.8s; transform:rotate(324deg); }
-    .particle:nth-child(11) { --uib-delay:-1.2s; transform:rotate(335deg); }
-    .particle:nth-child(12) { --uib-delay:-0.5s; transform:rotate(290deg); }
-    .particle:nth-child(13) { --uib-delay:-0.2s; transform:rotate(240deg); }
-
-    @keyframes orbit {
-      0%   { transform:translate(calc(var(--uib-size)*0.5)) scale(.73684); opacity:.65; }
-      5%   { transform:translate(calc(var(--uib-size)*0.4)) scale(.684208); opacity:.58; }
-      10%  { transform:translate(calc(var(--uib-size)*0.3)) scale(.631576); opacity:.51; }
-      15%  { transform:translate(calc(var(--uib-size)*0.2)) scale(.578944); opacity:.44; }
-      20%  { transform:translate(calc(var(--uib-size)*0.1)) scale(.526312); opacity:.37; }
-      25%  { transform:translate(0%) scale(.47368); opacity:.3; }
-      30%  { transform:translate(calc(var(--uib-size)*-0.1)) scale(.526312); opacity:.37; }
-      35%  { transform:translate(calc(var(--uib-size)*-0.2)) scale(.578944); opacity:.44; }
-      40%  { transform:translate(calc(var(--uib-size)*-0.3)) scale(.631576); opacity:.51; }
-      45%  { transform:translate(calc(var(--uib-size)*-0.4)) scale(.684208); opacity:.58; }
-      50%  { transform:translate(calc(var(--uib-size)*-0.5)) scale(.73684); opacity:.65; }
-      55%  { transform:translate(calc(var(--uib-size)*-0.4)) scale(.789472); opacity:.72; }
-      60%  { transform:translate(calc(var(--uib-size)*-0.3)) scale(.842104); opacity:.79; }
-      65%  { transform:translate(calc(var(--uib-size)*-0.2)) scale(.894736); opacity:.86; }
-      70%  { transform:translate(calc(var(--uib-size)*-0.1)) scale(.947368); opacity:.93; }
-      75%  { transform:translate(0%) scale(1); opacity:1; }
-      80%  { transform:translate(calc(var(--uib-size)*0.1)) scale(.947368); opacity:.93; }
-      85%  { transform:translate(calc(var(--uib-size)*0.2)) scale(.894736); opacity:.86; }
-      90%  { transform:translate(calc(var(--uib-size)*0.3)) scale(.842104); opacity:.79; }
-      95%  { transform:translate(calc(var(--uib-size)*0.4)) scale(.789472); opacity:.72; }
-      100% { transform:translate(calc(var(--uib-size)*0.5)) scale(.73684); opacity:.65; }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
     }
 
     /* Animations */
@@ -120,13 +81,7 @@
 <body class="relative min-h-screen">
 
   <div class="loader-overlay" id="loader">
-    <div class="container">
-      <div class="particle"></div><div class="particle"></div><div class="particle"></div>
-      <div class="particle"></div><div class="particle"></div><div class="particle"></div>
-      <div class="particle"></div><div class="particle"></div><div class="particle"></div>
-      <div class="particle"></div><div class="particle"></div><div class="particle"></div>
-      <div class="particle"></div>
-    </div>
+    <div class="spinner"></div>
   </div>
 
   <canvas id="starfield"></canvas>
@@ -223,7 +178,7 @@
         Have a project in mind or want to collaborate? Feel free to reach out—I'd love to hear from you!
       </p>
       
-      <a href="/cdn-cgi/l/email-protection#9cfdf8f1f5f2dcfdfef8e9f0f0fdf4fafdf4f5f1b2ede6e6b2f5f3" class="inline-flex items-center gap-2 px-8 py-3 rounded-lg bg-[var(--primary)] text-white font-medium hover:shadow-xl hover:shadow-[var(--primary)]/30 transition fade-up">
+      <a href="mailto:admin@abdullahfahim.qzz.io" class="inline-flex items-center gap-2 px-8 py-3 rounded-lg bg-[var(--primary)] text-white font-medium hover:shadow-xl hover:shadow-[var(--primary)]/30 transition fade-up">
         <i data-lucide="mail"></i> Email Me
       </a>
     </div>
@@ -263,27 +218,37 @@
     Built with <i data-lucide="heart" class="inline w-4 h-4 text-red-500"></i> using HTML • CSS • JavaScript | © 2025 Abdullah Fahim
   </footer>
 
-  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="d74299250cd095a26f6d0f32-text/javascript">
-    // Hide loader
-    window.addEventListener('load', () => {
-      setTimeout(() => {
-        document.getElementById('loader').classList.add('hidden');
-      }, 800);
-    });
+  <script>
+    // Hide loader when page is ready
+    const hideLoader = () => {
+      document.getElementById('loader').classList.add('hidden');
+    };
+    
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', hideLoader);
+    } else {
+      hideLoader();
+    }
 
     // Theme toggle
     const html = document.documentElement;
     const themeBtn = document.getElementById('themeToggle');
     const setDark = () => { 
+      // Removed light class and theme localStorage setting to force dark theme
       html.classList.remove('light'); 
       themeBtn.innerHTML = '<i data-lucide="moon" class="w-5 h-5"></i>';
       lucide.createIcons();
     };
+    const setLight = () => { 
+      // Removed functionality to switch to light theme
+    };
     
-    // FORCING DARK THEME
+    // FORCING DARK THEME on initial load and removing light theme check
     setDark();
 
+    // Changed event listener to only toggle if the dark mode is NOT active (preventing light mode)
     themeBtn.addEventListener('click', (e) => {
+        // Prevent default toggle behavior if you want a strictly dark theme
         e.preventDefault(); 
     });
 
@@ -358,17 +323,23 @@
       </a>
     `).join('');
 
+    // ** JAVASCRIPT FOR EXPANDABLE ABOUT ME SECTION **
     const aboutToggleBtn = document.getElementById('aboutToggleBtn');
     const expandedContent = document.getElementById('expandedContent');
     const chevronIcon = document.getElementById('chevronIcon');
 
     aboutToggleBtn.addEventListener('click', () => {
+      // Toggle visibility class
       expandedContent.classList.toggle('open');
+      // Toggle icon rotation
       chevronIcon.classList.toggle('rotate');
     });
+    // ** END OF JAVASCRIPT **
 
+    // Initialize Lucide icons (needs to run after new elements are added)
     lucide.createIcons();
 
+    // Fade-in on scroll
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -378,5 +349,6 @@
     }, { threshold: 0.15 });
     document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
   </script>
+
 </body>
 </html>
