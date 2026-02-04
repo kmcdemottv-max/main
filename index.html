@@ -1,255 +1,382 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abdullah Fahim | Website Developer & Nature Seeker</title>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Roboto', sans-serif;
-            color: #e0e0e0;
-            background: #000;
-            overflow-x: hidden;
-            min-height: 100vh;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MD Abdullah Fahim - Full-Stack Developer</title>
 
-        /* ====================== NEW STYLISH PRELOADER ====================== */
-        #preloader {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: #000;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            z-index: 9999;
-            transition: opacity 0.8s ease, visibility 0.8s ease;
-        }
-        #preloader.hide {
-            opacity: 0;
-            visibility: hidden;
-        }
-        .preloader-logo {
-            width: 180px;
-            margin-bottom: 40px;
-            animation: pulse 2s infinite;
-        }
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.1); }
-        }
-        .spinner {
-            width: 60px;
-            height: 60px;
-            border: 4px solid rgba(0, 255, 204, 0.3);
-            border-top: 4px solid #00ffcc;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin-bottom: 30px;
-        }
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        .loader-text {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.2rem;
-            letter-spacing: 4px;
-            background: linear-gradient(90deg, #00ffcc, #ff00aa);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+  <meta name="google-adsense-account" content="ca-pub-9518048464888130">
+  <meta name="google-site-verification" content="RN_3217T5ui1RAybxvPz6YHe6-FCF4s5-Rv034jNQbE">
+  <meta name="google-site-verification" content="PnMqPZmfVoUCvIIA58YvBsniuTafKsOEEzuY-IpRl_E" />
 
-        /* ====================== REST OF THE SITE (unchanged background & content) ====================== */
-        #particles-js {
-            position: fixed;
-            width: 100%;
-            height: 100%;
-            top: 0; left: 0;
-            z-index: -1;
-        }
-        header {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            position: relative;
-        }
-        .logo {
-            width: 200px;
-            margin-bottom: 30px;
-            animation: float 6s ease-in-out infinite;
-        }
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
-        }
-        h1 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 4.5rem;
-            background: linear-gradient(90deg, #00ffcc, #ff00aa);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 20px;
-        }
-        .tagline {
-            font-size: 1.8rem;
-            opacity: 0.9;
-            margin-bottom: 40px;
-        }
-        .scroll-down {
-            position: absolute;
-            bottom: 50px;
-            animation: bounce 2s infinite;
-            font-size: 1.2rem;
-        }
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-        section {
-            padding: 100px 20px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        h2 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 3rem;
-            text-align: center;
-            margin-bottom: 60px;
-            background: linear-gradient(90deg, #00ffcc, #ff00aa);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .about p {
-            font-size: 1.3rem;
-            line-height: 1.8;
-            max-width: 800px;
-            margin: 0 auto;
-            text-align: center;
-        }
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 30px;
-        }
-        .gallery-item {
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            transition: transform 0.4s ease;
-        }
-        .gallery-item:hover {
-            transform: translateY(-10px);
-        }
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-        .gallery-item:hover img {
-            transform: scale(1.1);
-        }
-        .contact {
-            text-align: center;
-            background: rgba(255,255,255,0.05);
-            border-radius: 20px;
-            padding: 60px;
-        }
-        .contact a {
-            font-size: 1.8rem;
-            color: #00ffcc;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-        .contact a:hover {
-            color: #ff00aa;
-        }
-        footer {
-            text-align: center;
-            padding: 40px;
-            font-size: 0.9rem;
-            opacity: 0.7;
-        }
-    </style>
+  <script src="https://cdn.tailwindcss.com" type="d74299250cd095a26f6d0f32-text/javascript"></script>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" type="d74299250cd095a26f6d0f32-text/javascript"></script>
+
+  <style>
+    :root {
+      --primary: #7c3aed;
+      --accent: #06b6d4;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #64748b;
+      --border: #334155;
+    }
+    .light {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    html, body { margin:0; padding:0; height:100%; overflow-x:hidden; }
+    body { background: var(--bg); color: var(--text); transition: background .3s, color .3s; font-family: system-ui, -apple-system, sans-serif; }
+
+    /* Starfield */
+    #starfield { position:fixed; inset:0; z-index:-1; pointer-events:none; }
+
+    /* Loader */
+    .loader-overlay {
+      position: fixed; inset: 0; background: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 9999; transition: opacity .6s ease, visibility .6s ease;
+    }
+    .loader-overlay.hidden { opacity:0; visibility:hidden; }
+    .container {
+      --uib-size: 60px; --uib-color: var(--primary); --uib-speed: 1.75s;
+      position: relative; height: var(--uib-size); width: var(--uib-size);
+      animation: rotate calc(var(--uib-speed)*4) linear infinite;
+    }
+    @keyframes rotate { to { transform: rotate(360deg); } }
+    .particle { position:absolute; top:0; left:0; display:flex; align-items:center; justify-content:center; height:100%; width:100%; }
+    .particle::before {
+      content:''; height:17.5%; width:17.5%; border-radius:50%;
+      background:var(--uib-color); animation: orbit var(--uib-speed) linear infinite;
+    }
+    .particle:nth-child(1)  { --uib-delay:0s;    transform:rotate(8deg); }
+    .particle:nth-child(2)  { --uib-delay:-0.4s; transform:rotate(36deg); }
+    .particle:nth-child(3)  { --uib-delay:-0.9s; transform:rotate(72deg); }
+    .particle:nth-child(4)  { --uib-delay:-0.5s; transform:rotate(90deg); }
+    .particle:nth-child(5)  { --uib-delay:-0.3s; transform:rotate(144deg); }
+    .particle:nth-child(6)  { --uib-delay:-0.2s; transform:rotate(180deg); }
+    .particle:nth-child(7)  { --uib-delay:-0.6s; transform:rotate(216deg); }
+    .particle:nth-child(8)  { --uib-delay:-0.7s; transform:rotate(252deg); }
+    .particle:nth-child(9)  { --uib-delay:-0.1s; transform:rotate(300deg); }
+    .particle:nth-child(10) { --uib-delay:-0.8s; transform:rotate(324deg); }
+    .particle:nth-child(11) { --uib-delay:-1.2s; transform:rotate(335deg); }
+    .particle:nth-child(12) { --uib-delay:-0.5s; transform:rotate(290deg); }
+    .particle:nth-child(13) { --uib-delay:-0.2s; transform:rotate(240deg); }
+
+    @keyframes orbit {
+      0%   { transform:translate(calc(var(--uib-size)*0.5)) scale(.73684); opacity:.65; }
+      5%   { transform:translate(calc(var(--uib-size)*0.4)) scale(.684208); opacity:.58; }
+      10%  { transform:translate(calc(var(--uib-size)*0.3)) scale(.631576); opacity:.51; }
+      15%  { transform:translate(calc(var(--uib-size)*0.2)) scale(.578944); opacity:.44; }
+      20%  { transform:translate(calc(var(--uib-size)*0.1)) scale(.526312); opacity:.37; }
+      25%  { transform:translate(0%) scale(.47368); opacity:.3; }
+      30%  { transform:translate(calc(var(--uib-size)*-0.1)) scale(.526312); opacity:.37; }
+      35%  { transform:translate(calc(var(--uib-size)*-0.2)) scale(.578944); opacity:.44; }
+      40%  { transform:translate(calc(var(--uib-size)*-0.3)) scale(.631576); opacity:.51; }
+      45%  { transform:translate(calc(var(--uib-size)*-0.4)) scale(.684208); opacity:.58; }
+      50%  { transform:translate(calc(var(--uib-size)*-0.5)) scale(.73684); opacity:.65; }
+      55%  { transform:translate(calc(var(--uib-size)*-0.4)) scale(.789472); opacity:.72; }
+      60%  { transform:translate(calc(var(--uib-size)*-0.3)) scale(.842104); opacity:.79; }
+      65%  { transform:translate(calc(var(--uib-size)*-0.2)) scale(.894736); opacity:.86; }
+      70%  { transform:translate(calc(var(--uib-size)*-0.1)) scale(.947368); opacity:.93; }
+      75%  { transform:translate(0%) scale(1); opacity:1; }
+      80%  { transform:translate(calc(var(--uib-size)*0.1)) scale(.947368); opacity:.93; }
+      85%  { transform:translate(calc(var(--uib-size)*0.2)) scale(.894736); opacity:.86; }
+      90%  { transform:translate(calc(var(--uib-size)*0.3)) scale(.842104); opacity:.79; }
+      95%  { transform:translate(calc(var(--uib-size)*0.4)) scale(.789472); opacity:.72; }
+      100% { transform:translate(calc(var(--uib-size)*0.5)) scale(.73684); opacity:.65; }
+    }
+
+    /* Animations */
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    .profile-img { animation:float 6s ease-in-out infinite; }
+    .fade-up { opacity:0; transform:translateY(30px); transition:all .7s ease-out; }
+    .fade-up.visible { opacity:1; transform:none; }
+    .project-card:hover { transform:translateY(-8px); box-shadow:0 20px 40px rgba(124,58,237,.2); border-color:var(--primary); }
+    
+    /* Expanded About Section specific CSS */
+    .expandable-content { 
+      max-height: 0; 
+      overflow: hidden; 
+      transition: max-height 0.5s ease-out, padding 0.5s ease-out; 
+    }
+    .expandable-content.open { 
+      max-height: 500px; /* A value larger than the max expected content height */
+      padding-top: 1rem;
+    }
+    .chevron-icon {
+      transition: transform 0.3s ease;
+    }
+    .chevron-icon.rotate {
+      transform: rotate(180deg);
+    }
+  </style>
 </head>
-<body>
+<body class="relative min-h-screen">
 
-    <!-- NEW FAST & STYLISH PRELOADER -->
-    <div id="preloader">
-        <img src="https://i.ibb.co.com/4RwDKSd1/A-removebg-preview.png" alt="Logo" class="preloader-logo">
-        <div class="spinner"></div>
-        <div class="loader-text">LOADING</div>
+  <div class="loader-overlay" id="loader">
+    <div class="container">
+      <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+      <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+      <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+      <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+      <div class="particle"></div>
+    </div>
+  </div>
+
+  <canvas id="starfield"></canvas>
+
+  <nav class="fixed top-0 w-full bg-[var(--bg)]/80 backdrop-blur-md border-b border-[var(--border)] z-50">
+    <div class="max-w-6xl mx-auto px-4 flex justify-between items-center h-16">
+      <a href="#" class="flex items-center gap-2">
+        <img src="https://i.ibb.co.com/4RwDKSd1/A-removebg-preview.png" alt="Logo" class="w-9 h-9 rounded-full border-2 border-[var(--primary)]">
+        <span class="text-xl font-bold bg-gradient-to-r from-[var(--primary)] to-[var(--accent)] bg-clip-text text-transparent">Abdullah Fahim</span>
+      </a>
+
+      <ul class="hidden md:flex gap-8 text-lg items-center">
+        <li><a href="#about" class="flex items-center gap-1 hover:text-[var(--primary)] transition"><i data-lucide="user"></i> About</a></li>
+        <li><a href="#projects" class="flex items-center gap-1 hover:text-[var(--primary)] transition"><i data-lucide="folder-open"></i> Projects</a></li>
+        <li><a href="#contact" class="flex items-center gap-1 hover:text-[var(--primary)] transition"><i data-lucide="mail"></i> Contact</a></li>
+      </ul>
+
+      <div class="flex items-center gap-3">
+        <button id="themeToggle" class="p-2 rounded-full bg-[var(--card)]"><i data-lucide="moon" class="w-5 h-5"></i></button>
+        <button id="menuToggle" class="md:hidden text-2xl"><i data-lucide="menu"></i></button>
+      </div>
     </div>
 
-    <!-- Particles Background -->
-    <div id="particles-js"></div>
+    <div id="mobileMenu" class="hidden md:hidden bg-[var(--card)] border-t border-[var(--border)]">
+      <a href="#about" class="flex items-center gap-2 py-3 px-6 hover:bg-[var(--primary)]/10"><i data-lucide="user"></i> About</a>
+      <a href="#projects" class="flex items-center gap-2 py-3 px-6 hover:bg-[var(--primary)]/10"><i data-lucide="folder-open"></i> Projects</a>
+      <a href="#contact" class="flex items-center gap-2 py-3 px-6 hover:bg-[var(--primary)]/10"><i data-lucide="mail"></i> Contact</a>
+    </div>
+  </nav>
 
-    <header>
-        <img src="https://i.ibb.co.com/4RwDKSd1/A-removebg-preview.png" alt="Logo" class="logo">
-        <h1>Abdullah Fahim</h1>
-        <p class="tagline">Professional Website Developer & Nature Seeker</p>
-        <div class="scroll-down">↓ Scroll Down</div>
-    </header>
-
-    <section class="about">
-        <h2>About Me</h2>
-        <p>I craft modern, responsive, and visually stunning websites that stand out. With expertise in cutting-edge web technologies, I turn ideas into immersive digital experiences. Beyond code, I'm a passionate nature seeker, drawing inspiration from the beauty of mountains, forests, lakes, and endless starry nights.</p>
-    </section>
-
-    <section>
-        <h2>Nature Inspiration Gallery</h2>
-        <div class="gallery">
-            <div class="gallery-item"><img src="https://images.pexels.com/photos/31503147/pexels-photo-31503147.jpeg" alt="Milky Way over lake and mountains"></div>
-            <div class="gallery-item"><img src="https://www.hdwallpapers.in/download/landscape_of_forest_lake_mountain_during_nighttime_under_starry_sky_hd_nature-1920x1080.jpg" alt="Starry sky forest lake"></div>
-            <div class="gallery-item"><img src="https://images5.alphacoders.com/708/708957.jpg" alt="Starry night mountain lake"></div>
-            <div class="gallery-item"><img src="https://w0.peakpx.com/wallpaper/997/736/HD-wallpaper-starry-sky-over-beautiful-landscape-forest-stars-mountains-clouds-sky-lake.jpg" alt="Starry landscape with lake"></div>
-            <div class="gallery-item"><img src="https://thumbs.dreamstime.com/b/night-alpsee-lake-germany-beautiful-landscape-mountains-forest-stars-full-moon-clouds-reflected-water-75812509.jpg" alt="Night lake with mountains"></div>
-            <div class="gallery-item"><img src="https://images.stockcake.com/public/c/b/6/cb620d03-bb39-42a2-876c-d5721e8b9b2b_large/enchanted-night-landscape-stockcake.jpg" alt="Enchanted night landscape"></div>
+  <section class="pt-24 pb-12 px-4 md:pt-32 md:pb-20">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+      <div class="fade-up">
+        <h1 class="text-4xl md:text-6xl font-bold leading-tight">
+          Hi, I'm <span class="bg-gradient-to-r from-[var(--primary)] to-[var(--accent)] bg-clip-text text-transparent">Abdullah Fahim</span>
+        </h1>
+        <p class="mt-4 text-lg text-[var(--muted)] leading-relaxed">
+          Full-stack developer crafting interactive web experiences with modern tech. I turn ideas into beautiful, functional applications.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row gap-4">
+          <a href="#projects" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[var(--primary)] text-white font-medium hover:shadow-xl hover:shadow-[var(--primary)]/30 transition">
+            <i data-lucide="arrow-down"></i> Explore My Work
+          </a>
+          <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border-2 border-[var(--primary)] text-[var(--primary)] font-medium hover:bg-[var(--primary)] hover:text-white transition">
+            <i data-lucide="send"></i> Get In Touch
+          </a>
         </div>
-    </section>
+      </div>
 
-    <section class="contact">
-        <h2>Get In Touch</h2>
-        <p>Let's collaborate on your next project or just chat about nature and code.</p>
-        <p><a href="mailto:admin@abdullahfahim.qzz.io">admin@abdullahfahim.qzz.io</a></p>
-    </section>
+      <div class="flex justify-center">
+        <a href="https://i.ibb.co.com/4RwDKSd1/A-removebg-preview.png" target="_blank"
+           class="profile-img w-72 h-72 md:w-80 md:h-80 rounded-xl overflow-hidden border-4 border-[var(--primary)]/30 shadow-2xl transition hover:scale-105">
+          <img src="https://i.ibb.co.com/4RwDKSd1/A-removebg-preview.png" alt="Abdullah Fahim" class="w-full h-full object-cover" loading="lazy">
+        </a>
+      </div>
+    </div>
+  </section>
 
-    <footer>
-        © 2025 Abdullah Fahim. Crafted with passion.
-    </footer>
+  <section id="about" class="py-16 px-4 bg-[var(--card)]/30">
+    <div class="max-w-6xl mx-auto text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-8 fade-up"><i data-lucide="info" class="inline w-8 h-8"></i> About Me</h2>
+      <div class="grid md:grid-cols-3 gap-6 text-left">
+        <div class="p-6 bg-[var(--card)] rounded-xl border border-[var(--border)] fade-up">
+          <i data-lucide="code" class="w-10 h-10 text-[var(--primary)] mb-3"></i>
+          <h3 class="text-xl font-semibold mb-2">Full-Stack Developer</h3>
+          <p class="text-[var(--muted)]">Building end-to-end web solutions with modern frameworks and clean code.</p>
+        </div>
+        <div class="p-6 bg-[var(--card)] rounded-xl border border-[var(--border)] fade-up">
+          <i data-lucide="palette" class="w-10 h-10 text-[var(--primary)] mb-3"></i>
+          <h3 class="text-xl font-semibold mb-2">UI/UX Focused</h3>
+          <p class="text-[var(--muted)]">Designing intuitive, beautiful interfaces that users love to interact with.</p>
+        </div>
+        <div class="p-6 bg-[var(--card)] rounded-xl border border-[var(--border)] fade-up">
+          <i data-lucide="rocket" class="w-10 h-10 text-[var(--primary)] mb-3"></i>
+          <h3 class="text-xl font-semibold mb-2">Open Source Enthusiast</h3>
+          <p class="text-[var(--muted)]">Contributing to projects and exploring new technologies daily.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <!-- Particles.js -->
-    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
-    <script>
-        // Starry night particles
-        particlesJS('particles-js', {
-            particles: {
-                number: { value: 160, density: { enable: true, value_area: 800 } },
-                color: { value: '#ffffff' },
-                shape: { type: 'circle' },
-                opacity: { value: 0.8, random: true, anim: { enable: true, speed: 1, opacity_min: 0.1 } },
-                size: { value: 2, random: true },
-                line_linked: { enable: false },
-                move: { enable: true, speed: 0.5, direction: 'none', random: true, straight: false, out_mode: 'out' }
-            },
-            interactivity: { detect_on: 'canvas', events: { onhover: { enable: true, mode: 'repulse' }, resize: true } },
-            retina_detect: true
-        });
+  <section id="projects" class="py-16 px-4">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 fade-up"><i data-lucide="grid-3x3" class="inline w-8 h-8"></i> Featured Projects</h2>
+      <p class="text-center text-[var(--muted)] mb-12 fade-up">A selection of recent work and creative experiments</p>
+      <div id="projectsGrid" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3"></div>
+    </div>
+  </section>
 
-        // Fast preloader - hides as soon as everything is ready (usually < 1 second)
-        window.addEventListener('load', () => {
-            const preloader = document.getElementById('preloader');
-            // Small delay for style, then hide instantly
-            setTimeout(() => {
-                preloader.classList.add('hide');
-            }, 800); // You can reduce this to 500 or even 300 for faster hide
-        });
-    </script>
+  <section id="contact" class="py-16 px-4 bg-[var(--card)]/30 text-center">
+    <div class="max-w-2xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4 fade-up"><i data-lucide="message-circle" class="inline w-8 h-8"></i> Let's Connect</h2>
+      <p class="text-[var(--muted)] mb-8 fade-up">
+        Have a project in mind or want to collaborate? Feel free to reach out—I'd love to hear from you!
+      </p>
+      
+      <a href="/cdn-cgi/l/email-protection#9cfdf8f1f5f2dcfdfef8e9f0f0fdf4fafdf4f5f1b2ede6e6b2f5f3" class="inline-flex items-center gap-2 px-8 py-3 rounded-lg bg-[var(--primary)] text-white font-medium hover:shadow-xl hover:shadow-[var(--primary)]/30 transition fade-up">
+        <i data-lucide="mail"></i> Email Me
+      </a>
+    </div>
+  </section>
+
+  <section id="expanded-about" class="py-16 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="p-6 bg-[var(--card)] rounded-xl border border-[var(--border)] shadow-xl">
+        <button id="aboutToggleBtn" class="w-full flex justify-between items-center text-left focus:outline-none">
+          <h3 class="text-2xl font-bold text-[var(--primary)] flex items-center gap-3">
+            <i data-lucide="layers" class="w-6 h-6"></i> Deep Dive: Skills & Philosophy
+          </h3>
+          <i data-lucide="chevron-down" id="chevronIcon" class="w-6 h-6 chevron-icon"></i>
+        </button>
+
+        <div id="expandedContent" class="expandable-content mt-4">
+          <div class="text-[var(--muted)] space-y-4">
+            <p>
+              I am a dedicated **Full-Stack Developer** with a passion for building robust, scalable, and user-centric web applications. My expertise spans both the front-end, where I focus on modern frameworks and responsive design, and the back-end, where I handle server-side logic, databases, and APIs.
+            </p>
+            <h4 class="text-lg font-semibold text-[var(--text)]">Core Technical Stack:</h4>
+            <ul class="list-disc list-inside ml-4 space-y-1">
+              <li>**Frontend:** HTML5, CSS3 (Tailwind CSS, SCSS), JavaScript (React, Vue.js - *placeholder*).</li>
+              <li>**Backend:** Node.js (Express), PHP (Laravel - *placeholder*).</li>
+              <li>**Database:** MongoDB, PostgreSQL (or similar SQL/NoSQL).</li>
+              <li>**Tools & Deployment:** Git, Docker, CI/CD pipelines (e.g., Vercel, Netlify).</li>
+            </ul>
+            <p>
+              My development philosophy centers on **clean code**, **performance optimization**, and **user experience (UX)**. I believe that a great application is one that is intuitive for the user and maintainable for the developer. I am always eager to learn new technologies and contribute meaningfully to the tech community.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer class="py-6 border-t border-[var(--border)] text-center text-sm text-[var(--muted)]">
+    Built with <i data-lucide="heart" class="inline w-4 h-4 text-red-500"></i> using HTML • CSS • JavaScript | © 2025 Abdullah Fahim
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="d74299250cd095a26f6d0f32-text/javascript">
+    // Hide loader
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+      }, 800);
+    });
+
+    // Theme toggle
+    const html = document.documentElement;
+    const themeBtn = document.getElementById('themeToggle');
+    const setDark = () => { 
+      html.classList.remove('light'); 
+      themeBtn.innerHTML = '<i data-lucide="moon" class="w-5 h-5"></i>';
+      lucide.createIcons();
+    };
+    
+    // FORCING DARK THEME
+    setDark();
+
+    themeBtn.addEventListener('click', (e) => {
+        e.preventDefault(); 
+    });
+
+    // Mobile menu
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuToggle.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('#mobileMenu a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    // Starfield
+    const canvas = document.getElementById('starfield');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+    const resize = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
+    window.addEventListener('resize', resize); resize();
+    const createStars = n => { 
+      for(let i=0;i<n;i++) stars.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        r:Math.random()*1.5,
+        s:Math.random()*0.5+0.1,
+        t:Math.random()*3+2,
+        d:Math.random()>0.5?1:-1
+      }); 
+    };
+    createStars(180);
+    const draw = () => {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      const now = performance.now()*0.001;
+      stars.forEach(s=>{
+        s.o = Math.sin(now*s.t)*0.6+0.4; 
+        s.x+=s.s*s.d; 
+        if(s.x<0)s.x=canvas.width; 
+        if(s.x>canvas.width)s.x=0;
+        ctx.beginPath(); 
+        ctx.arc(s.x,s.y,s.r,0,Math.PI*2); 
+        ctx.fillStyle=`rgba(255,255,255,${s.o})`; 
+        ctx.fill();
+      });
+      requestAnimationFrame(draw);
+    };
+    draw();
+
+    // Projects Data
+    const projects = [
+      {title:"Main Website",desc:"Personal portfolio and project showcase",url:"https://sites.google.com/view/abdullahfahim139549",icon:"home"},
+      {title:"E-commerce Store",desc:"Full-featured online shopping experience",url:"https://sites.google.com/view/sandabhai/sanda-web",icon:"shopping-cart"},
+      {title:"AI Detection System",desc:"Human detection technology showcase",url:"https://md-abdullah-fahim-bd.github.io/af-tecnology",icon:"bot"},
+      {title:"Portfolio Website",desc:"Professional portfolio and resume",url:"https://md-abdullah-fahim-bd.github.io/website",icon:"briefcase"},
+      {title:"Music Player",desc:"Interactive music streaming application",url:"https://md-abdullah-fahim-bd.github.io/music-player/",icon:"music"},
+      {title:"PowerCalc Pro",desc:"Electric bill calculator tool",url:"https://md-abdullah-fahim-bd.github.io/electric-bill/",icon:"zap"},
+      {title:"Web Kit",desc:"Web development toolkit and utilities",url:"https://abdullahfahim139549.github.io/web/",icon:"wrench"},
+      {title:"Bengali Products",desc:"E-commerce platform for local products",url:"https://bangla-products.vercel.app",icon:"package"},
+      {title:"Photos Gallery",desc:"Photo gallery and image showcase",url:"https://photos-fahim.vercel.app",icon:"image"},
+      {title:"SIT Project",desc:"School Information Technology project",url:"https://sit-bd.vercel.app",icon:"folder"},
+      {title:"Numbaria",desc:"Number-based interactive platform",url:"https://numbaria-fahim.vercel.app",icon:"sparkles"},
+      {title:"VideoTube",desc:"Video streaming and sharing platform",url:"https://music-for-all-z.vercel.app/",icon:"video"},
+      {title:"File Uploader",desc:"Cloud file upload and management",url:"https://uploader-omega-ochre.vercel.app/",icon:"upload"},
+      {title:"Boga Group",desc:"Business group showcase website",url:"https://boga-group.vercel.app",icon:"building"}
+    ];
+
+    // Render Projects
+    const grid = document.getElementById('projectsGrid');
+    grid.innerHTML = projects.map(p => `
+      <a href="${p.url}" target="_blank" class="project-card block p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] transition group">
+        <i data-lucide="${p.icon}" class="w-10 h-10 text-[var(--primary)] mb-3 block"></i>
+        <h3 class="text-xl font-semibold mb-1">${p.title}</h3>
+        <p class="text-[var(--muted)] text-sm mb-3">${p.desc}</p>
+        <span class="inline-flex items-center gap-1 text-[var(--primary)] text-sm font-medium opacity-0 group-hover:opacity-100 transition">
+          Visit Project <i data-lucide="arrow-right"></i>
+        </span>
+      </a>
+    `).join('');
+
+    const aboutToggleBtn = document.getElementById('aboutToggleBtn');
+    const expandedContent = document.getElementById('expandedContent');
+    const chevronIcon = document.getElementById('chevronIcon');
+
+    aboutToggleBtn.addEventListener('click', () => {
+      expandedContent.classList.toggle('open');
+      chevronIcon.classList.toggle('rotate');
+    });
+
+    lucide.createIcons();
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
 </body>
 </html>
